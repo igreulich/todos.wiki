@@ -1,6 +1,6 @@
 ## The Full Stack
 ### Build and dev
-#### Webpack
+#### [Webpack](https://webpack.js.org/)
 [Webpack](https://webpack.js.org/) is a tool that allows for the processing and bundling JavaScript files.
 
 - [relevant config](https://github.com/igreulich/todos/blob/master/webpack.config.js)
