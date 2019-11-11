@@ -12,7 +12,7 @@ By default Webpack only knows how to load JavaScript files. If you want to use B
 
 Each loader runs on build and rebuild.
 
-###### Babel-loader
+###### [Babel-loader](https://github.com/babel/babel-loader)
 [Babel-loader](https://github.com/babel/babel-loader) handles the integration with Babel for transforming our JavaScript. More [here](#babel).
 
 ###### Eslint-loader
