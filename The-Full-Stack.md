@@ -1,5 +1,5 @@
 ## The Full Stack
-### Build and dev
+### Building
 #### [Webpack](https://webpack.js.org/)
 [Webpack](https://webpack.js.org/) is a tool that allows for the processing and bundling JavaScript files.
 
@@ -7,51 +7,51 @@
 
 > **NOTE**: I used [Lodash.flow](https://lodash.com/docs/4.17.15#flow) so that I could build each section of the configuration seperatly form the others, giving me control in an organized and predictable way.
 
-##### Loaders
-By default Webpack only knows how to load JavaScript files. If you want to use Babel to transpile your code, or if you want to include non-JavaScript files you will need a [loader](https://webpack.js.org/loaders/) to tell Webpack how to handle those situations.
+##### [Loaders](https://webpack.js.org/loaders/)
+By default Webpack only knows how to load JavaScript files. If you want to use Babel to transpile your code, or if you want to include non-JavaScript files you will need a loader to tell Webpack how to handle those situations.
 
 Each loader runs on build and rebuild.
 
 ###### [Babel-loader](https://github.com/babel/babel-loader)
-[Babel-loader](https://github.com/babel/babel-loader) handles the integration with Babel for transforming our JavaScript. More [here](#babel).
+Handles the integration with Babel for transforming our JavaScript. More [here](#babel).
 
-###### Eslint-loader
-[Eslint-loader](https://github.com/webpack-contrib/eslint-loader) handles the integration with Eslint to enable lint checks. More [here](#eslint).
+###### [Eslint-loader](https://github.com/webpack-contrib/eslint-loader)
+Handles the integration with Eslint to enable lint checks. More [here](#eslint).
 
-###### Style-loader
-[Style-loader](https://github.com/webpack-contrib/style-loader) enables the importing of Css into our React (JavaScript) source.
+###### [Style-loader](https://github.com/webpack-contrib/style-loader)
+Enables the importing of Css into our React (JavaScript) source.
 
-###### Css-loader
-[Css-loader](https://github.com/webpack-contrib/css-loader) tells Webpack how to handle `@import` and `url()` statements in our Less/Css files like we do with `import` in our JavaScript files.
+###### [Css-loader](https://github.com/webpack-contrib/css-loader)
+Tells Webpack how to handle `@import` and `url()` statements in our Less/Css files like we do with `import` in our JavaScript files.
 
 In this [example](https://github.com/igreulich/todos/blob/master/src/styles/app.less) Webpack will resolve the `@import` statement using its own path resolver to find the file (it will look in `node_modules/`), rather than using relative paths (the default).
 
-###### Less-loader
-[Less-loader](https://github.com/webpack-contrib/less-loader) handles the intigration of Less for the compilation of Less files to Css.
+###### [Less-loader](https://github.com/webpack-contrib/less-loader)
+Handles the intigration of Less for the compilation of Less files to Css.
 
-###### File-loader
-[File-loader](https://github.com/webpack-contrib/file-loader) allows for the including of fonts, images and many other file types.
+###### [File-loader](https://github.com/webpack-contrib/file-loader)
+Allows for the including of fonts, images and many other file types.
 
 ##### Plugins
 Plugins give us the ability to extend Webpack's capabilities, allowing us to use it as a complete build tool.
 
-###### Terser-webpack-plugin
-[Terser-webpack-plugin](https://webpack.js.org/plugins/terser-webpack-plugin/) is used for uglifying, and minifying the application.
+###### [Terser-webpack-plugin](https://webpack.js.org/plugins/terser-webpack-plugin/)
+Used for uglifying, and minifying the application.
 
-###### Html-webpack-plugin
-[Html-webpack-plugin](https://webpack.js.org/plugins/html-webpack-plugin/) is used to make the `index.html` file that is used to server the application/bundles. In dev  (on your local machines) the file is served from memory, in prod it is served from disk.
+###### [Html-webpack-plugin](https://webpack.js.org/plugins/html-webpack-plugin/)
+Makes the `index.html` file that is used to server the application/bundles. In dev  (on your local machines) the file is served from memory, in prod it is served from disk.
 
-###### Mini-css-extract-plugin
-[Mini-css-extract-plugin](https://webpack.js.org/plugins/mini-css-extract-plugin/) extracts any Css (Less) file that is imported into our JavaScript code to be pulled out into a seperate file. When combined with Html-webpack-plugin, all of the individual Css/Less files are concatenated into one.
+###### [Mini-css-extract-plugin](https://webpack.js.org/plugins/mini-css-extract-plugin/)
+Extracts any Css (Less) file that is imported into our JavaScript code to be pulled out into a seperate file. When combined with Html-webpack-plugin, all of the individual Css/Less files are concatenated into one.
 
-###### Optimize-css-assets-webpack-plugin
-[Optimize-css-assets-webpack-plugin](https://github.com/NMFR/optimize-css-assets-webpack-plugin) is used for uglifying and minimizing our Css.*
+###### [Optimize-css-assets-webpack-plugin](https://github.com/NMFR/optimize-css-assets-webpack-plugin)
+Used for uglifying and minimizing our Css.*
 
-##### Webpack-dev-server
-[Webpack-dev-server](https://webpack.js.org/configuration/dev-server/) is a tool that orchastrates Webpack to build and rebuild, our modules, and serves (and with Hot Module Reloading (HMR) enabled, reloads) them during development.
+##### [Webpack-dev-server](https://webpack.js.org/configuration/dev-server/)
+The tool that orchastrates Webpack to build and rebuild, our modules, and serves (and with Hot Module Reloading (HMR) enabled, reloads) them during development.
 
-###### Hot Module Replacement (HMR)
-[HMR](https://webpack.js.org/concepts/hot-module-replacement/) exchanges, adds, or removes modules while an application is running.
+###### [Hot Module Replacement HMR](https://webpack.js.org/concepts/hot-module-replacement/)
+Exchanges, adds, or removes modules while an application is running.
 
 Because HMR is changing code in place (in memory), Webpack, Webpack-dev-server, Babel, and React all need to be configured so that you can take full advantage.
 
@@ -65,8 +65,8 @@ Because HMR is changing code in place (in memory), Webpack, Webpack-dev-server, 
     - [here](https://github.com/igreulich/todos/blob/master/src/sections/App.jsx#L28)
 - [Redux]()
 
-#### Babel
-[Babel](https://babeljs.io/) is a JavaScript compiler. It lets us add pollyfills to our bundle to make sure  the browser can handle EcmaScript 5 (ES5), or beyond.
+#### [Babel](https://babeljs.io/)
+A JavaScript compiler. It lets us write cutting edge JavaScript to run on most modern browsers. It also pollyfills to our bundle to make sure older browsers can handle our EcmaScript 5 (ES5), and beyond (ES+).
 
 We will add some features that are all Stage 3 proposals. ([Stage 3](https://tc39.es/process-document/) prosals have been through review, and assumed to bea ready for final inclusion in the language.)
 
@@ -126,17 +126,19 @@ class MyComponent extends React.Component {
 ```
 For more on `nullish-coalescing` and `optional-chaining` see the specs and Babel-plugins above.
 
-#### Eslint
-[Eslint](https://eslint.org/) is the library we use to enforce code style standards. I have set what I believe to be reasonable rules; based on [Airbnb's](https://github.com/airbnb/JavaScript) [linting](https://github.com/airbnb/JavaScript/tree/master/react) rules.
+#### [Eslint](https://eslint.org/)
+The library we use to enforce code style standards.
+
+I have set what I believe to be reasonable rules; based on [Airbnb's](https://github.com/airbnb/JavaScript) [linting](https://github.com/airbnb/JavaScript/tree/master/react) rules.
 
 [relevant config](https://github.com/igreulich/todos/blob/master/.eslintrc.json)
 
-#### Browserslist
-[Browserslist]() is a library that enables other tools like Babel and Css-module pre-prossesors (i.e. Autoprefixer) to know what browser features to pollyfill.
+#### [Browserslist](https://github.com/browserslist/browserslist)
+A library that enables other tools like Babel and Css-module pre-prossesors (i.e. Autoprefixer) to know what browser features to pollyfill.
 
 [relevant config](https://github.com/igreulich/todos/blob/master/.browserslist)
 
-### Prod
+### Writing
 #### React
 React is our ui library. More [here](React).
 
@@ -181,9 +183,6 @@ This is the connector library for `react` and `redux`. It enables the flow of st
 
 #### [React-router](https://reacttraining.com/react-router/web/guides/quick-start)
 A collection of composable navagational components that you can use to compose your app structure.
-
-```js
-```
 
 ### Test
 
