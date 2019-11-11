@@ -1,4 +1,0 @@
-# The Lesson
-## [The Full Stack](The Full Stack)
-## [React](React)
-## Redux
