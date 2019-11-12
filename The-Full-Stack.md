@@ -53,17 +53,14 @@ The tool that orchastrates Webpack to build and rebuild, our modules, and serves
 ###### [Hot Module Replacement HMR](https://webpack.js.org/concepts/hot-module-replacement/)
 Exchanges, adds, or removes modules while an application is running.
 
-Because HMR is changing code in place (in memory), Webpack, Webpack-dev-server, Babel, and React all need to be configured so that you can take full advantage.
+Because HMR is changing code in place (in memory), Webpack, Webpack-dev-server, Babel, and [React](https://github.com/gaearon/react-hot-loader) all need to be configured so that you can take full advantage.
 
-- [Webpack entry](https://github.com/igreulich/todos/blob/master/webpack.config.js#L29)
-- [Webpack-dev-server](https://github.com/igreulich/todos/blob/master/webpack.config.js#L128)
+- [Webpack entry](https://github.com/igreulich/todos/blob/master/webpack.config.js#L30)
+- [Webpack-dev-server](https://github.com/igreulich/todos/blob/master/webpack.config.js#L140)
 - [Babel](https://github.com/igreulich/todos/blob/master/babel.config.js#L26)
-- [React-dom](https://github.com/igreulich/todos/blob/master/webpack.config.js#L45)
-- React
-    - [here](https://github.com/igreulich/todos/blob/master/src/index.js#L18)
-    - [here](https://github.com/igreulich/todos/blob/master/src/index.js#L29)
-    - [here](https://github.com/igreulich/todos/blob/master/src/sections/App.jsx#L28)
-- [Redux]()
+- [React-dom](https://github.com/igreulich/todos/blob/master/webpack.config.js#L46)
+- [React](https://github.com/igreulich/todos/blob/master/src/sections/App.jsx#L28)
+- [Redux](https://github.com/igreulich/todos/blob/master/src/store/index.js#L10)
 
 #### [Babel](https://babeljs.io/)
 A JavaScript compiler. It lets us write cutting edge JavaScript to run on most modern browsers. It also pollyfills to our bundle to make sure older browsers can handle our EcmaScript 5 (ES5), and beyond (ES+).
