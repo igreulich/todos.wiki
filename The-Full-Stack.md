@@ -3,7 +3,7 @@
 #### [Webpack](https://webpack.js.org/)
 [Webpack](https://webpack.js.org/) is a tool that allows for the processing and bundling JavaScript files.
 
-- [relevant config](https://github.com/igreulich/todos/blob/master/webpack.config.js)
+[relevant config](https://github.com/igreulich/todos/blob/master/webpack.config.js)
 
 > **NOTE**: I used [Lodash.flow](https://lodash.com/docs/4.17.15#flow) so that I could build each section of the configuration seperatly form the others, giving me control in an organized and predictable way.
 
@@ -39,7 +39,7 @@ Plugins give us the ability to extend Webpack's capabilities, allowing us to use
 Used for uglifying, and minifying the application.
 
 ###### [Html-webpack-plugin](https://webpack.js.org/plugins/html-webpack-plugin/)
-Makes the `index.html` file that is used to server the application/bundles. In dev  (on your local machines) the file is served from memory, in prod it is served from disk.
+Makes the `index.html` file that is used to serve the application/bundles. In dev  (on your local machines) the file is served from memory, in prod it is served from disk.
 
 ###### [Mini-css-extract-plugin](https://webpack.js.org/plugins/mini-css-extract-plugin/)
 Extracts any Css (Less) file that is imported into our JavaScript code to be pulled out into a seperate file. When combined with Html-webpack-plugin, all of the individual Css/Less files are concatenated into one.
@@ -139,17 +139,17 @@ A library that enables other tools like Babel and Css-module pre-prossesors (i.e
 [relevant config](https://github.com/igreulich/todos/blob/master/.browserslist)
 
 ### Writing
-#### React
+#### [React](https://reactjs.org/)
 React is our ui library. More [here](React).
 
-#### Redux
+#### [Redux](https://redux.js.org/)
 Redux is our state managemnt library. More [here](Redux).
 
-##### Redux-starter-kit
+##### [Redux-starter-kit](https://redux-starter-kit.js.org/)
 Reduces redux boilerplate. I have left examples among the source, in the [`pure-redux`](https://github.com/igreulich/todos/tree/pure-redux) branch. The [filters reducer](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/filtersReducer.js) is the best example of the difference.
 
-###### Redux-thunk
-Becuase redux reducer functions are pure, we need a way to make asyncronous functions, like xhr (ajax) requests.
+###### [Redux-thunk](https://github.com/reduxjs/redux-thunk)
+Becuase Redux reducer functions are pure (no side-effects), we need a way to make asyncronous function calls, like xhr (ajax) requests.
 
 ```js
 // normal reducer function
@@ -175,17 +175,30 @@ const createTodo = payload => dispatch => {
 };
 ```
 
-###### Reselect
-For computing derived state, meaning `redux` has less state to deal with. Selectors are also very efficient, in that they are not recomputed unless one of its arguments chnages.
+###### [Reselect](https://github.com/reduxjs/reselect)
+For computing derived state ([selectors](https://github.com/igreulich/todos/blob/master/src/features/todos/todosSelectors.js)), and memoizing it, so that Redux has less state to [manage](https://github.com/igreulich/todos/blob/master/src/features/todos/TodoList.jsx#L11). Selectors are very efficient, in that they are not recomputed unless one of its arguments chnages.
 
-##### React-redux
-This is the connector library for `react` and `redux`. It enables the flow of state from `redux` to props of a react component, as well as facilitationg the passing of actions that `react` can use to update state in `redux`.
+##### [React-redux](https://react-redux.js.org/)
+This is the connector library for React and Redux. It enables the flow of state from Redux to props of a React [component](https://github.com/igreulich/todos/blob/master/src/features/todos/TodoList.jsx#L59), as well as facilitationg the passing of actions that React can use to update state in Redux.
 
 #### [React-router](https://reacttraining.com/react-router/web/guides/quick-start)
-A collection of composable navagational components that you can use to compose your app structure.
+A collection of composable navagational components that you can use to compose your app structure. We use React-router through its DOM binding library, [react-router-dom](https://github.com/ReactTraining/react-router/tree/master/packages/react-router-dom)
+
+We are using `<Router />`, `<Route />`, `<Link />`, and `<Switch />` components to enable/control navagation throughout the application.
+
+##### [`<Router />`](https://reacttraining.com/react-router/web/api/BrowserRouter)
+A `<Router />` uses the HTML5 history to keep the UI in sync with the URL. It is also the [base](https://github.com/igreulich/todos/blob/master/src/sections/App.jsx#L16) of your navagation system. Meaning that it must wrap, be a parent component to, the `<Route />`, `<Link />`, `<Switch />` components.
+
+##### [`<Route />`](https://reacttraining.com/react-router/web/api/Route)
+A `<Route />` is the component in [charge](https://github.com/igreulich/todos/blob/master/src/sections/Body.jsx#L14) of rendering something when its `path` matches the current url.
+
+##### [`<Link />`](https://reacttraining.com/react-router/web/api/Link)
+A `<Link />` provides the [triggers](https://github.com/igreulich/todos/blob/master/src/sections/header/Header.jsx#L22) for navagation.
+
+##### [`<Switch />`](https://reacttraining.com/react-router/web/api/Switch)
+Renders the first child `<Route />` that matches the location from the url.
 
 ### Test
-
 #### Jest
 
 #### Enzyme
