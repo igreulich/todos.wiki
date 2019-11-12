@@ -71,8 +71,8 @@ A JavaScript compiler. It lets us write cutting edge JavaScript to run on most m
 We will add some features that are all Stage 3 proposals. ([Stage 3](https://tc39.es/process-document/) prosals have been through review, and assumed to bea ready for final inclusion in the language.)
 
 - [class](https://github.com/tc39/proposal-class-fields) [properties](https://github.com/tc39/proposal-static-class-features) via [its plugin](https://babeljs.io/docs/en/babel-plugin-proposal-class-properties)
-- [optional chaining](https://github.com/tc39/proposal-optional-chaining) via [its plugin](https://babeljs.io/docs/en/babel-plugin-proposal-optional-chaining)*
-- [nullish coalescing](https://github.com/tc39/proposal-nullish-coalescing) via [its plugin](https://babeljs.io/docs/en/babel-plugin-proposal-nullish-coalescing-operator)*
+- [optional chaining](https://github.com/tc39/proposal-optional-chaining) via [its plugin](https://babeljs.io/docs/en/babel-plugin-proposal-optional-chaining)
+- [nullish coalescing](https://github.com/tc39/proposal-nullish-coalescing) via [its plugin](https://babeljs.io/docs/en/babel-plugin-proposal-nullish-coalescing-operator)
 
 [relevant config](https://github.com/igreulich/todos/blob/master/babel.config.js)
 
@@ -202,5 +202,3 @@ Renders the first child `<Route />` that matches the location from the url.
 #### Jest
 
 #### Enzyme
-
-> \* **NOTE**: At the time of writing these libraries have not been included in the todo app configuration.
