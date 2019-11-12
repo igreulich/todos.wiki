@@ -45,7 +45,7 @@ Makes the `index.html` file that is used to serve the application/bundles. In de
 Extracts any Css (Less) file that is imported into our JavaScript code to be pulled out into a seperate file. When combined with Html-webpack-plugin, all of the individual Css/Less files are concatenated into one.
 
 ###### [Optimize-css-assets-webpack-plugin](https://github.com/NMFR/optimize-css-assets-webpack-plugin)
-Used for uglifying and minimizing our Css.*
+Used for uglifying and minimizing our Css.
 
 ##### [Webpack-dev-server](https://webpack.js.org/configuration/dev-server/)
 The tool that orchastrates Webpack to build and rebuild, our modules, and serves (and with Hot Module Reloading (HMR) enabled, reloads) them during development.
