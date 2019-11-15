@@ -56,7 +56,7 @@ Classical components have state and lifecycle methods in addition to props. Any 
 See [Elements](#elements) for more.
 
 ##### JSX
-See [JSX](https://reactjs.org/docs/introducing-jsx.html) for more.
+See [JSX](#jsx) for more.
 
 #### State
 State is data that is internal to the component. It is a JavaScript `object` that you can read from using `this.state`. The state onject is immutable. That means in order to change it you have to use the `this.setState` function, rather than direct asssignment (`this.setState(state => ({ ...state, counter++})) vs state.counter += 1`);.
@@ -215,8 +215,16 @@ This is invoked right before calling the `render` method, both on the initial mo
 
 ###### [render()](https://reactjs.org/docs/react-component.html#render)
 `render` is the only method required in a classical component. The return value of a functional component servers the same purpose.
-- attaches action handlers (functions) to triggers
-- passes props to children components
+
+Generally speaking is a function that examines `this.state` and `this.props`, and returns one a few things.
+
+- [React Elements](#elements)
+- [Arrays and Fragments](https://reactjs.org/docs/fragments.html)
+- [Portals](https://reactjs.org/docs/portals.html)
+- String and numbers
+- Boolean or null
+
+Because the return of the `render` function is [JSX](#jsx), it looks like you are attaching action handlers (functions) to triggers, and passing props to children components. In reality those things are happening because of how [JSX](#jsx) works, not how rendering works.
 
 ```js
 render() {
@@ -226,7 +234,7 @@ render() {
   />);
 }
 ```
-**NOTE**: Don't call `this.setState` in a render function, you will trigger an infinte loop.
+**NOTE**: `render` is run during mounting, and updateding as well. Also don't call `this.setState` in a render function, you will trigger an infinte loop.
 
 ###### [componentDidMount()](https://reactjs.org/docs/react-component.html#componentdidmount)
 - good place for subscription (web soockets, observables, etc)
