@@ -46,11 +46,13 @@ Components make it possible to compose your ui.
 The easiest way to creat a component is to write function:
 
 ```js
-const Button = props => <button>{props.label}</button>;
+function Button(props) {
+  return <button>{props.label}</button>;
+}
 ```
-This is a valid React component because it accepts a single props object, and returns a React [element](https://reactjs.org/docs/rendering-elements.html) (written in [jsx](https://reactjs.org/docs/introducing-jsx.html)).
+The simplest component is a function that accepts a single props object, and returns a React [element](https://reactjs.org/docs/rendering-elements.html) (most often written in written in [jsx](https://reactjs.org/docs/introducing-jsx.html)).
 
-Components have their own state, props, and lifecycle. A component will be rerendered if either state or props change. State is data that is internal to the component. Props are data that is passed into a component. The various lifecycle methods run at specific events in the life of the component.
+Classical components have state and lifecycle methods in addition to props. Any component will be rerendered if either state or props change. The various lifecycle methods run at specific events in the life of the component.
 
 #### Elements
 See [Elements](#elements) for more.
@@ -59,6 +61,8 @@ See [Elements](#elements) for more.
 See [JSX](https://reactjs.org/docs/introducing-jsx.html) for more.
 
 #### State
+State is data that is internal to the component. It is a JavaScript `object` that you can read from using `this.state`. The state onject is immutable. That means in order to change it you have to use the `this.setState` function, rather than direct asssignment (`this.setState(state => ({ ...state, counter++})) vs state.counter += 1`);.
+
 ```js
 // Counter.jsx
 class Counter extends React.Component {
@@ -90,15 +94,14 @@ class Counter extends React.Component {
     );
   }
 }
-
 ```
 
-Here you see that the `state` is created IN, changed by, and rendered, all by the same component. There is no way for anything outside of the component to change, edit, or mutate state at all. But you will notice the `<button>` elements. They have functions that know how to affect change to state; `this.handleDecrement()` and `this.handleIncrement()`, bound to them. Every time on of the buttons is clicked the bound function is called, which updates state, and triggers a rerender, allowing you to see the new value of `this.state.count` in the browser.
+Here you see that the `state` is created, rendered, and changed in the same component. There is no way for anything outside of the component to change, edit, or mutate state at all. But you will notice the `<button>` elements. They have functions that know how to affect change to state, `this.handleDecrement()` and `this.handleIncrement()`, bound to them. Every time on of the buttons is clicked the bound function is called, which updates state, and triggers a rerender, allowing you to see the new value of `this.state.count` in the browser.
 
-Every time you render a `<Counter />` in your page it will always start with 0. What if you wanted to let different `<Counter />`'s start with different numbers? That's where `props` comes in.
+Every time you render a `<Counter />` in your page it will always start with 0. But what if you wanted to let different `<Counter />`'s start with different numbers? That's where `props` comes in.
 
 #### Props
-In order to provide data from outside the Component, there has to be some sort of pass-through. `props` are that pass-through. By defining a property on the component, at some other components render time, you will create a property on your components `prop` object.
+In order to provide data from outside the component, there has to be some sort of pass-through into it. `props` are that pass-through. By defining a property on the component, at some other components render time, you will create a property on your components `prop` object.
 
 ```js
 // NotCounter.jsx
@@ -149,8 +152,54 @@ Counter.defaultProps = {
 ```
 Now each `<Counter />` can start at whatever number you would like it too.
 
+Up to now we have mentioned that components CAN be functions like our `<Button />` example at the top, but we have only talked about you how class based, or classical componets work. That is because they dont have access to state, or the lifecycle methods.
+
+#### Class vs Function
+So the basic difference between the two types of components is one is a class, the other a function.
+
+```js
+// class
+class Button extends React.Component {
+  render() {
+    return <button>{this.props.label}</button>;
+  }
+}
+
+// function
+function Button(props) {
+  return <button>{props.label}</button>;
+}
+```
+Under the covers, React evaluates the function, while the class gets instantiated, and goes through the lifecycle. Functional components also do not have internal state to monitor, and becuase they don't run through the lifecycle, there is no way to update that state anyway. (With the addition of [React Hooks](https://reactjs.org/docs/hooks-intro.html) in React v16.8 you now have accese to state albeit slightly differently.).
+
+> **NOTE**: We my use hooks where it make sense, like it would in our first `<Counter />` component, but we will not be fousing on them too much.
+>
+> ```js
+> // Counter.jsx but with hooks
+> function Counter() {
+>   /* useState() is a built in React Hook that accepts a value and returns an array.
+>    *
+>    *   value ~> [reference, function]
+>    *
+>    * The value passed to useState() is the initial value of that piece of state.
+>    * The returned array is made of 2 elements.
+>    *   - a reference to that piece of state
+>    *   - a function to update that state.
+>    *
+>    * Using array destructuring you can capture them both at the same time.
+>   */
+>   const [count, setCount] = useState(0);
+>
+>   return (<div>
+>     <p>Count: {count}</p>
+>     <button onClick={() => setCount(count++)}>+1</button>
+>     <button onClick={() => setCount(count--)}>-1</button>
+>   </div>);
+> }
+> ```
+
 #### [Lifecycle](https://reactjs.org/docs/state-and-lifecycle.html)
-Any React component, be it classical or functional, has several methods that run at certain points in its life. Collectively known as lifecycle methods, they are functions that happen at specific times.
+A classical React component, has several methods that run at certain points in its life. Collectively known as lifecycle methods, they are functions that happen at specific times.
 
 More info can be found in [the docs](https://reactjs.org/docs/react-component.html). A neat diagram is [over here](http://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/).
 
