@@ -43,13 +43,15 @@ export default AddTodoForm;
 ### [Components](https://reactjs.org/docs/components-and-props.html)
 Components make it possible to compose your ui.
 
-The most basic component is a function that returns some [jsx](https://reactjs.org/docs/introducing-jsx.html) to render
+The easiest way to creat a component is to write function:
 
 ```js
-const Button = () => <button>Click Me!</button>;
+const Button = props => <button>{props.label}</button>;
 ```
+This is a valid React component because it accepts a single props object, and returns a React [element](https://reactjs.org/docs/rendering-elements.html) (written in [jsx](https://reactjs.org/docs/introducing-jsx.html)).
 
-Components can have their own state and props, and will be rerendered if either changes. State is some piece of data that is internal to the component. Props are passed into a component.
+Components have their own state, props, and lifecycle. A component will be rerendered if either state or props change. State is data that is internal to the component. Props are data that is passed into a component. The various lifecycle methods run at specific events in the life of the component.
+
 
 #### State
 ```js
