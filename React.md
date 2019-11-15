@@ -52,6 +52,11 @@ This is a valid React component because it accepts a single props object, and re
 
 Components have their own state, props, and lifecycle. A component will be rerendered if either state or props change. State is data that is internal to the component. Props are data that is passed into a component. The various lifecycle methods run at specific events in the life of the component.
 
+#### Elements
+See [Elements](#elements) for more.
+
+##### JSX
+See [JSX](https://reactjs.org/docs/introducing-jsx.html) for more.
 
 #### State
 ```js
