@@ -35,8 +35,6 @@ AddTodoForm.propTypes = {
   title: PropTypes.string.isRequired,
 };
 
-AddTodoForm.defaultProps = {};
-
 export default AddTodoForm;
 ```
 
@@ -145,7 +143,7 @@ class Counter extends React.Component {
     );
   }
 }
-// Here we set a default for any `prop` that we might need to exist in the component.
+// Here we set a default for any prop that we might need to exist in the component.
 Counter.defaultProps = {
   start: 0,
 };
@@ -177,16 +175,18 @@ Under the covers, React evaluates the function, while the class gets instantiate
 > ```js
 > // Counter.jsx but with hooks
 > function Counter() {
->   /* useState() is a built in React Hook that accepts a value and returns an array.
+>   /* useState() is a built in React Hook that accepts a value and
+>    * returns an array.
 >    *
 >    *   value ~> [reference, function]
 >    *
->    * The value passed to useState() is the initial value of that piece of state.
+>    * The value passed to useState() is the initial value of that
+>    * piece of state.
 >    * The returned array is made of 2 elements.
 >    *   - a reference to that piece of state
 >    *   - a function to update that state.
 >    *
->    * Using array destructuring you can capture them both at the same time.
+>    * Using array destructuring you can capture them both at once.
 >   */
 >   const [count, setCount] = useState(0);
 >
@@ -214,16 +214,16 @@ The constructor for a React component is called before it is mounted. This is th
 This is invoked right before calling the `render` method, both on the initial mount and on subsequent updates. This methods is for the rare cases that state depends on prop changes across time. In short, this method allows you to create state for the component based on its props, and will update state every time props change, unlike in the constructor.
 
 ###### [render()](https://reactjs.org/docs/react-component.html#render)
-This is a render doc.
+`render` is the only method required in a classical component. The return value of a functional component servers the same purpose.
 - attaches action handlers (functions) to triggers
 - passes props to children components
 
 ```js
 render() {
-    return (<button
-        onClick={this.clickHandler}
-        label="Click Me!"
-    />);
+  return (<button
+    onClick={this.clickHandler}
+    label="Click Me!"
+  />);
 }
 ```
 **NOTE**: Don't call `this.setState` in a render function, you will trigger an infinte loop.
@@ -245,7 +245,7 @@ Each of the following methods will be run 0 to n times.
 - has access to old state/props, and next state/props
 
 ###### render()
-- passes new props to childern components
+- passes new props to children components
 
 ```js
 calculateThing() {
@@ -308,7 +308,7 @@ These are functions that are avaliable INSIDE every component.
 - used to set default props for a component
 
 ```js
-// Button.js
+// Button.jsx
 class Button extends React.Component {
   // code
 }
@@ -317,7 +317,7 @@ Button.defaultProps = {
   color: 'blue',
 };
 
-// OtherComponent.js
+// OtherComponent.jsx
 render() {
   return <Button /> // props.color is 'blue'
 }
