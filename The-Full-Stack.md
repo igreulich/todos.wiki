@@ -1,4 +1,6 @@
 ## The Full Stack
+This is the full stack that the front-end of The Ian Greulich Todo App for Developers Who Can't React Good and Want to Do Other Stuff Good Too uses. The aim for this app was to make use of as many of the libraries you are likely to encounter during the course of developing a typical front-end app that uses [React](https://reactjs.org/) and [Redux](https://redux.js.org/).
+
 ### Building
 #### [Webpack](https://webpack.js.org/)
 [Webpack](https://webpack.js.org/) is a tool that allows for the processing and bundling JavaScript files.

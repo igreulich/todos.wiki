@@ -1,5 +1,8 @@
 # [The Lesson](Home)
 - [The Full Stack](The-Full-Stack)
+  - [Building](Building)
+  - [Writing](Writing)
+  - [Testing](Testing)
 - [React](React)
   - [JSX](Jsx)
   - [Elements](Elements)
