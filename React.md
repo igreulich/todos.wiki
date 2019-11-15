@@ -1,32 +1,164 @@
-## React
+## [React](https://reactjs.org/)
 A JavaScript library for building user interfaces.
 
-### Components
+React is ui library that has you build components that you compose together to build a responsive ui that is robust, testable and stable.
+
+```js
+import React from 'react';
+import PropTypes from 'prop-types';
+import { Form } from 'semantic-ui-react';
+
+const AddTodoForm = props => {
+  const { due, handleChange, labels, note, title } = props;
+
+  return (
+    <Form>
+      <Form.Group widths="equal">
+        <Form.Input label="Todo" name="title" onChange={handleChange} value={title} />
+      </Form.Group>
+      <Form.Group widths="equal">
+        <Form.TextArea label="Note" name="note" onChange={handleChange} value={note} />
+      </Form.Group>
+      <Form.Group widths="equal">
+        <Form.Input label="Labels" name="labels" onChange={handleChange} value={labels} />
+        <Form.Input label="Due" name="due" onChange={handleChange} type="date" value={due} />
+      </Form.Group>
+    </Form>
+  );
+};
+
+AddTodoForm.propTypes = {
+  due: PropTypes.string.isRequired,
+  handleChange: PropTypes.func.isRequired,
+  labels: PropTypes.string.isRequired,
+  note: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+};
+
+AddTodoForm.defaultProps = {};
+
+export default AddTodoForm;
+```
+
+### [Components](https://reactjs.org/docs/components-and-props.html)
 Components make it possible to compose your ui.
 
-The most basic component is a function that returns some jsx to render
+The most basic component is a function that returns some [jsx](https://reactjs.org/docs/introducing-jsx.html) to render
 
 ```js
 const Button = () => <button>Click Me!</button>;
 ```
-Components can have their own state and props, and will be rerendered if either changes.
 
-#### Component Lifecycle
-Any React component, be it classical or functional, has several methods that run at certain points in its life. Collectively known as lifecycle methods, they are functions that happen at predictable intervals.
+Components can have their own state and props, and will be rerendered if either changes. State is some piece of data that is internal to the component. Props are passed into a component.
+
+#### State
+```js
+// Counter.jsx
+class Counter extends React.Component {
+  state = {
+    count: 0,
+  };
+
+  handleDecrement = () => {
+    const { count } = this.state;
+
+    this.setState(state => ({ count: state.count-- }));
+  };
+
+  handleIncrement = () => {
+    const { count } = this.state;
+
+    this.setState(state => ({ count: state.count++ }));
+};
+
+  render() {
+    const { count } = this.state;
+
+    return (
+      <div>
+        <p>Count: {count}</p>
+        <button onClick={this.handleIncrement}>+1</button>
+        <button onClick={this.handleDecrement}>-1</button>
+      </div>
+    );
+  }
+}
+
+```
+
+Here you see that the `state` is created IN, changed by, and rendered, all by the same component. There is no way for anything outside of the component to change, edit, or mutate state at all. But you will notice the `<button>` elements. They have functions that know how to affect change to state; `this.handleDecrement()` and `this.handleIncrement()`, bound to them. Every time on of the buttons is clicked the bound function is called, which updates state, and triggers a rerender, allowing you to see the new value of `this.state.count` in the browser.
+
+Every time you render a `<Counter />` in your page it will always start with 0. What if you wanted to let different `<Counter />`'s start with different numbers? That's where `props` comes in.
+
+#### Props
+In order to provide data from outside the Component, there has to be some sort of pass-through. `props` are that pass-through. By defining a property on the component, at some other components render time, you will create a property on your components `prop` object.
+
+```js
+// NotCounter.jsx
+const Container = () => ({
+  <div>
+    <Counter start=10 />
+    <Counter start=5 />
+  </div>
+});
+```
+You now hava access to `this.props.start` in `<Counter />`.
+
+```js
+// Counter.jsx
+class Counter extends React.Component {
+  getDerivedStateFromProps(props, state) {
+    return { ...state, counter: props.start };
+  }
+
+  handleDecrement = () => {
+    const { count } = this.state;
+
+    this.setState(state => ({ count: state.count-- }));
+  };
+
+  handleIncrement = () => {
+    const { count } = this.state;
+
+    this.setState(state => ({ count: state.count++ }));
+};
+
+  render() {
+    const { count } = this.state;
+
+    return (
+      <div>
+        <p>Count: {count}</p>
+        <button onClick={this.handleIncrement}>+1</button>
+        <button onClick={this.handleDecrement}>-1</button>
+      </div>
+    );
+  }
+}
+// Here we set a default for any `prop` that we might need to exist in the component.
+Counter.defaultProps = {
+  start: 0,
+};
+```
+Now each `<Counter />` can start at whatever number you would like it too.
+
+#### [Component Lifecycle](https://reactjs.org/docs/state-and-lifecycle.html)
+Any React component, be it classical or functional, has several methods that run at certain points in its life. Collectively known as lifecycle methods, they are functions that happen at specific times.
 
 More info can be found in [the docs](https://reactjs.org/docs/react-component.html). A neat diagram is [over here](http://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/).
 
-##### Mounting
-Each of the following methods run 1 time.
+##### [Mounting](https://reactjs.org/docs/react-component.html#mounting)
+Each of the following methods run from when the component is instantiated until just after it is mounted. They run in the listed order.
 
-###### constructor()
-- set initial state in a classical component
-- bind `this` to any functions that need it in a classical component
+###### [constructor()](https://reactjs.org/docs/react-component.html#constructor)
+The constructor for a React component is called before it is mounted. This is the place you initialize state, and/or bind `this` to any methods that need it. You should avoid introducing subscriptions or side-effects in the constructor. For those instances, use `componentDidMount`.
+> **NOTE** Don't call `this.setState()` in your constructor, just set state `this.state = { counter: 0 }`.
 
-###### getDerivedStateFromProps()
-- allows you to set state of the component based on its props
+###### [getDerivedStateFromProps()](https://reactjs.org/docs/react-component.html#static-getderivedstatefromprops)
+This is invoked right before calling the `render` method, both on the initial mount and on subsequent updates. This methods is for the rare cases that state depends on prop changes across time. In short, this method allows you to create state for the component based on its props, and will update state every time props change, unlike in the constructor.
 
-###### render()
+###### [render()](https://reactjs.org/docs/react-component.html#render)
+This is a render doc.
 - attaches action handlers (functions) to triggers
 - passes props to children components
 
@@ -40,18 +172,19 @@ render() {
 ```
 **NOTE**: Don't call `this.setState` in a render function, you will trigger an infinte loop.
 
-###### componentDidMount()
+###### [componentDidMount()](https://reactjs.org/docs/react-component.html#componentdidmount)
 - good place for subscription (web soockets, observables, etc)
 - you **may** call `this.setState()` immediately, that will trigger an immediate rendering, but it will happen before the browser updates the screen (be careful!)
 
 <hr />
-##### Updating
+
+##### [Updating](https://reactjs.org/docs/react-component.html#updating)
 Each of the following methods will be run 0 to n times.
 
-###### getDerivedStateFromProps()
+###### [getDerivedStateFromProps()](https://reactjs.org/docs/react-component.html#static-getderivedstatefromprops)
 - allows you to set (update) state from newly recieved props
 
-###### shouldComponentUpdate()
+###### [shouldComponentUpdate()](https://reactjs.org/docs/react-component.html#shouldcomponentupdate)
 - conditionally allow this component to update at all
 - has access to old state/props, and next state/props
 
@@ -73,47 +206,49 @@ render() {
 }
 ```
 
-###### getSnapshotBeforeUpdate()
+###### [getSnapshotBeforeUpdate()](https://reactjs.org/docs/react-component.html#getsnapshotbeforeupdate)
 - allows you to capture some info from the DOM before it changes (like scroll position)
 
-###### componentDidUpdate()
+###### [componentDidUpdate()](https://reactjs.org/docs/react-component.html#componentdidupdate)
 - allows you access to the DOM after it has been changed
 - good place for network requests
 
 <hr />
-##### Unmounting
+
+##### [Unmounting](https://reactjs.org/docs/react-component.html#unmounting)
 Each of the following methods will be run 0 or 1 time(s).
 
-###### componentWillUnmount()
+###### [componentWillUnmount()](https://reactjs.org/docs/react-component.html#componentwillunmount)
 - unsubscribe to your subscriptions
 
 <hr />
-##### Errror Handling
+
+##### [Errror Handling](https://reactjs.org/docs/react-component.html#error-handling)
 Each of the following will be run 0 to n times.
 
-###### getDerivedStateFromError()
+###### [getDerivedStateFromError()](https://reactjs.org/docs/react-component.html#static-getderivedstatefromerror)
 
-###### componentDidCatch()
+###### [componentDidCatch()](https://reactjs.org/docs/react-component.html#componentdidcatch)
 
 <hr />
-#### Component Builtin Functions
+
+#### [Component Builtin Functions](https://reactjs.org/docs/react-component.html#other-apis)
 These are functions that are avaliable INSIDE every component.
 
-###### setState()
-- enques changes to the component state
+###### [setState()](https://reactjs.org/docs/react-component.html#setstate)
+- Queues changes to the component state
 - `this.setState(updater[, callback])`
     - `updater` is either a `function` or an `object`
         - `(state, props) => stateChange`
         - `{quantity: 2}`
     - `callback` has access to new state
-        - generally this logic should be triggered from `componentDidUpdate()` 
 
-###### forceUpdate()
+###### [forceUpdate()](https://reactjs.org/docs/react-component.html#forceupdate)
 - force trigger an update for your component
 - should almost never need to do this
 
-#### Component Class Properties
-###### defaultProps
+#### [Component Class Properties](https://reactjs.org/docs/react-component.html#class-properties)
+###### [defaultProps](https://reactjs.org/docs/react-component.html#defaultprops)
 - used to set default props for a component
 
 ```js
@@ -132,16 +267,15 @@ render() {
 }
 ```
 
-###### displayName
-- set a name for the component
+###### [displayName](https://reactjs.org/docs/react-component.html#displayname)
+- set a name for the componen
 - only used in debugging
 
-#### Component Instance Properties
-###### state
+#### [Component Instance Properties](https://reactjs.org/docs/react-component.html#instance-properties)
+###### [state](https://reactjs.org/docs/react-component.html#state)
 - data specific to this component that may change over time
 - should be a JavaScript `object`
 - never mutate `this.state` directly, allways call `this.setState()`
 
-###### props
+###### [props](https://reactjs.org/docs/react-component.html#props)
 - contains the props that were defined by the caller of this component
-	
