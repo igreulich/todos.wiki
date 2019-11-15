@@ -1,4 +1,6 @@
 # [The Lesson](Home)
 - [The Full Stack](The-Full-Stack)
 - [React](React)
+  - [JSX](Jsx)
+  - [Elements](Elements)
 - [Redux](Redux)
