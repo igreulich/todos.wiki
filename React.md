@@ -142,7 +142,7 @@ Counter.defaultProps = {
 ```
 Now each `<Counter />` can start at whatever number you would like it too.
 
-#### [Component Lifecycle](https://reactjs.org/docs/state-and-lifecycle.html)
+#### [Lifecycle](https://reactjs.org/docs/state-and-lifecycle.html)
 Any React component, be it classical or functional, has several methods that run at certain points in its life. Collectively known as lifecycle methods, they are functions that happen at specific times.
 
 More info can be found in [the docs](https://reactjs.org/docs/react-component.html). A neat diagram is [over here](http://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/).
@@ -232,7 +232,7 @@ Each of the following will be run 0 to n times.
 
 <hr />
 
-#### [Component Builtin Functions](https://reactjs.org/docs/react-component.html#other-apis)
+#### [Builtin Functions](https://reactjs.org/docs/react-component.html#other-apis)
 These are functions that are avaliable INSIDE every component.
 
 ###### [setState()](https://reactjs.org/docs/react-component.html#setstate)
@@ -247,7 +247,7 @@ These are functions that are avaliable INSIDE every component.
 - force trigger an update for your component
 - should almost never need to do this
 
-#### [Component Class Properties](https://reactjs.org/docs/react-component.html#class-properties)
+#### [Class Properties](https://reactjs.org/docs/react-component.html#class-properties)
 ###### [defaultProps](https://reactjs.org/docs/react-component.html#defaultprops)
 - used to set default props for a component
 
@@ -271,7 +271,7 @@ render() {
 - set a name for the componen
 - only used in debugging
 
-#### [Component Instance Properties](https://reactjs.org/docs/react-component.html#instance-properties)
+#### [Instance Properties](https://reactjs.org/docs/react-component.html#instance-properties)
 ###### [state](https://reactjs.org/docs/react-component.html#state)
 - data specific to this component that may change over time
 - should be a JavaScript `object`
