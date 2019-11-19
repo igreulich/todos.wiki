@@ -3,10 +3,11 @@ The aim for this app is to make use of as many of the libraries you are likely t
 
 ## Table of Contents
 - [The Full Stack](The-Full-Stack)
-  - [Building](Building)
-  - [Writing](Writing)
-  - [Testing](Testing)
-- [React](React)
-  - [JSX](Jsx)
-  - [Elements](Elements)
-- [Redux](Redux)
+    - [Building](Building)
+    - [Writing](Writing)
+        - [React](React)
+            - [JSX](Jsx)
+            - [Elements](Elements)
+        - [Redux](Redux)
+    - [Testing](Testing)
+
