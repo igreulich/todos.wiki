@@ -1,7 +1,7 @@
 # The Full Stack
 This is the full stack that the front-end of The Ian Greulich Todo App for Developers Who Can't React Good and Want to Do Other Stuff Good Too uses. I am going to take you through all of the libraries that we will use and what they do (some in more detail than others). 
 
-I have groupd the libraries together based on when they are being used.
+I have grouped the libraries together based on when they are being used.
 
 - **Building** - the libraries used to build our app
 - **Writing** - the libraries used to develop our app
