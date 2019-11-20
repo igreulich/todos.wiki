@@ -38,7 +38,7 @@ const createTodo = payload => dispatch => {
 ```
 
 #### Reselect
-[Reselect](https://github.com/reduxjs/reselect) is for computing derived state ([selectors](https://github.com/igreulich/todos/blob/master/src/features/todos/todosSelectors.js)), and memoizing it, so that Redux has less state to [manage](https://github.com/igreulich/todos/blob/master/src/features/todos/TodoList.jsx#L11). Selectors are very efficient, in that they are not recomputed unless one of its arguments changes.
+[Reselect](https://github.com/reduxjs/reselect) is for computing derived state ([selectors](https://github.com/igreulich/todos/blob/master/src/features/todos/todosSelectors.js)), and memoizing it, so that Redux has less state to [manage](https://github.com/igreulich/todos/blob/master/src/features/todos/TodoList.jsx#L11). Selectors are very efficient, in that they are not recomputed unless one of its arguments changes. This can help reduce unneeded rerenders of your ui.
 
 ### React-redux
 [React-redux](https://react-redux.js.org/) is the connector library for React and Redux. It enables the flow of state from Redux to props of a React [component](https://github.com/igreulich/todos/blob/master/src/features/todos/TodoList.jsx#L59), as well as facilitationg the passing of actions that React can use to update state in Redux.
