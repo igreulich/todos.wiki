@@ -1,7 +1,7 @@
-## [Redux](https://redux.js.org/)
+# [Redux](https://redux.js.org/)
 Application state manager. It is made up of a reducer function and a store. The reducer function returns state and the store, allows you to subscribe to changes to that state.
 
-### [State](https://redux.js.org/introduction/core-concepts#core-concepts)
+## [State](https://redux.js.org/introduction/core-concepts#core-concepts)
 State is an JavaScript `object` describing your application state. It is read only, and can only be 'changed' by dispatching actions.
 
 ```js
@@ -39,7 +39,7 @@ State is an JavaScript `object` describing your application state. It is read on
 }
 ```
 
-### [Reducer](https://redux.js.org/basics/reducers)
+## [Reducer](https://redux.js.org/basics/reducers)
 A reducer is a (pure) function, with `(state, action) => state` signature, that returns the current state. A pure function is a function that has no side effects. This makes the reducer very predictable, and makes testing very straight-forward.
 
 ```js
@@ -97,7 +97,7 @@ describe('Filters Reducer', () => {
 ```
 > **NOTE**: Redux allows you to [compose](https://github.com/igreulich/todos/blob/master/src/reducers/index.js) your reducers, making it easier to organize your code.
 
-### [Actions](https://redux.js.org/basics/actions)
+## [Actions](https://redux.js.org/basics/actions)
 An action is a JavaScript `object` that is emitted from a function (called an action creator) triggered elsewhere (React). Actions can be serialized logged or stored and replayed later.
 
 The only requirement for an action is to be an `object` with a property `type`.
@@ -117,7 +117,7 @@ Though often there is some data to derive new state with.
 ```
 > **NOTE**: The property name `payload` is a convention, but not a requirement, as you can see in the official Redux [docs](https://redux.js.org/introduction/core-concepts).
 
-#### [Action Creators](https://redux.js.org/basics/actions#action-creators)
+### [Action Creators](https://redux.js.org/basics/actions#action-creators)
 An action creator is function that returns an action. Like the reducer, action creators are pure functions. [These](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/Filters.jsx#L11) [functions](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/Filters.jsx#L15) are [passed](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/Filters.jsx#L100) via a connector library like [React-redux](https://react-redux.js.org/) to your ui to be [triggered](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/Filters.jsx#L37) by an [event](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/Filters.jsx#L29) [handler](https://github.com/igreulich/todos/blob/pure-redux/src/features/filters/Filters.jsx#L76).
 
 ```js
@@ -129,7 +129,7 @@ function setLabels(payload) {
 }
 ```
 
-### [Store](https://redux.js.org/basics/store)
+## [Store](https://redux.js.org/basics/store)
 A store holds the application state, allows access to that state via `getState()`, allows state to be updated via [`dispatch()`](https://redux.js.org/basics/store#dispatching-actions) and it also [registers/unregisters](https://redux.js.org/basics/store#dispatching-actions) listeners via `subscribe()`.
 
 ```js

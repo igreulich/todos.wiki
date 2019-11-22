@@ -1,5 +1,5 @@
-#### Testing
-#### [Jest](https://jestjs.io/) and [Enzyme](https://airbnb.io/enzyme/)
+# Testing
+## [Jest](https://jestjs.io/)
 A JavaScript testing framework focused on simplicity. Our unit tests will be powered by Jest and snapshot testing, but we will need the tools Enzyme brings to test React code specifically.
 
 Underneath it all Jest is Jasmine. It has a very familiar syntax.
@@ -58,3 +58,5 @@ describe('<TodosList />', () => {
 Snapshot testing allows us to keep a [snapshot](https://github.com/igreulich/todos/blob/master/src/features/todos/__snapshots__/TodoList.spec.js.snap), or a string representation of the DOM that a component renders, and compare a new render to what we expect.
 
 With snapshot testing, if a test fails, that means there is a difference between the render and the snapshot. If you made a change, and this is expected, you simply update your snapshots. If you made a change, and this ISN'T expected, you know you found a bug.
+
+## [Enzyme](https://airbnb.io/enzyme/)
