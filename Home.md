@@ -7,7 +7,6 @@ The aim for this app is to make use of as many of the libraries you are likely t
     - [Writing](Writing)
         - [React](React)
             - [JSX](Jsx)
-            - [Elements](Elements)
             - [Lifecycle](Lifecycle)
         - [Redux](Redux)
     - [Testing](Testing)

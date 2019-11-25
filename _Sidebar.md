@@ -4,7 +4,6 @@
     - [Writing](Writing)
         - [React](React)
             - [JSX](Jsx)
-            - [Elements](Elements)
             - [Lifecycle](Lifecycle)
         - [Redux](Redux)
     - [Testing](Testing)

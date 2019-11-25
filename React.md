@@ -54,7 +54,14 @@ Classical components have state and [lifecycle](#lifecycle) methods in addition 
 See [JSX](JSX) for more.
 
 ### Elements
-See [Elements](Elements) for more.
+React [Elements](https://reactjs.org/docs/rendering-elements.html) are the smalest blocks of React apps.
+
+An element describes what you want to see on the screen. Unlike DOM elements, React elements are plain objects. 
+
+```js
+const element = <h1>Hello, world</h1>
+```
+Assume you are building a LEGO model of a house. That model has several smaller components, such as window (comprised of a pane of 'glass' and the frame),  that need to be assembled before they can be used in the house. That pane of glass and frame are elements. In React, components can be made of either components, or elements.
 
 ### State
 [State](https://reactjs.org/docs/react-component.html#state) is data that is internal to the component. It is a JavaScript `object` that you can read from using `this.state`. The state onject is immutable. That means in order to change it you have to use the `this.setState` function (`this.setState(state => ({ ...state, state.counter++}))`), rather than direct assignment (`state.counter += `);.
