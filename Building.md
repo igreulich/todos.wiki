@@ -9,7 +9,7 @@ But we also use:
 - Eslint
 - Browserify
 
-This is in addition to needing to have [Node](https://nodejs.org/en/) and [Yarn](https://yarnpkg.com/lang/en/) (or [NPM](https://www.npmjs.com/get-npm)) installed. 
+This is in addition to the need to have [Node](https://nodejs.org/en/) and [Yarn](https://yarnpkg.com/lang/en/) (or [NPM](https://www.npmjs.com/get-npm)) installed. 
 
 ## Webpack
 [Webpack](https://webpack.js.org/) is a tool that allows for bundling JavaScript files. And through [loaders](#loaders) you can transforn your code, via something like [Babel](https://babeljs.io/), as well as include, via `import`, non-JavaScript files in to your bundle as well.
@@ -19,43 +19,155 @@ Webpack knows how to do a lot on its own. It even has sane defaults! But it is a
 
 Here are the [options](https://webpack.js.org/configuration/) I set in the Todo App's [config](https://github.com/igreulich/todos/blob/master/webpack.config.js).
 
-#### mode
+#### `entry`
+The [`entry`](https://webpack.js.org/configuration/entry-context/#entry) object contains options on where webpack is to start when making your bundle(s).
 
-#### entry
+```js
+module.exports = {
+  entry: {
+    myApp: "./path/to/index.js",
+  },
+};
+```
 
-#### output
-##### path
-##### filename
-##### publicPath
+#### `context`
+The [`context`](https://webpack.js.org/configuration/entry-context/#context) option sets the base directory, an absolute path, that Webpack will use when resolving entry points and loaders.
 
-#### devtool
+```js
+module.exports = {
+  context: path.resolve(__dirname),
+};
+```
 
-#### context
+#### `mode`
+The [mode](https://webpack.js.org/configuration/mode/) option tells webpack to use its built in optimizations accordingly.
 
-#### plugins
+```js
+module.exports = {
+  mode: "[production|development|none]",
+};
+```
 
-#### resolve
-##### extensions
-##### alias
+#### `output`
+The [`output`](https://webpack.js.org/configuration/output/) object contains options instructing webpack on how and where it should output your bundles, assets and anything else you bundle or load with webpack.
 
-#### module
-##### rules
-###### test
-###### exclude
-###### loader
+We primarily use [`path`](#path), [`filename`](#filename), and [`publicPath`](#publicPath).
 
-#### optimization
-##### runtimeChunk
-##### splitChunks
-###### cacheGroups
-##### minimizer
+##### `path`
+The [`path`](https://webpack.js.org/configuration/output/#outputpath) is the location webpack will put all of the files it generates.
 
-#### devServer
-##### port
-##### historyApiFallback
-##### hot
-##### open
-##### overlay
+##### `filename`
+The [`filename`](https://webpack.js.org/configuration/output/#outputfilename) option controls what the bundle is named. `[name]` in the example below will use the key `myApp` from the `entry` object as name for the bundle.
+
+##### `publicPath`
+The [`publicPath`](https://webpack.js.org/configuration/output/#outputpublicpath) option tells webpack where you will be loading asstes from relative to HTML file that loads the bundle.
+
+```js
+module.exports = {
+  output: {
+    path: "./dist",
+    filename: "[name].js",
+    publicPath: "/",
+  },
+};
+```
+
+#### `module`
+The [`module`](https://webpack.js.org/configuration/module/) object contains options instructing webpack how to treat different modules in your project.
+
+##### `rules`
+The [`rules`](https://webpack.js.org/configuration/module/#modulerules) array is a list of rules to apply to modules as webpack creates them. Typicaly this is used simply to apply loaders to modules (files).
+
+Rules have 3 parts, [Conditions](https://webpack.js.org/configuration/module/#rule-conditions), [Results](https://webpack.js.org/configuration/module/#rule-results), and [Nested Rules](https://webpack.js.org/configuration/module/#nested-rules).
+
+Basically Webpack uses the conditions to determine what loaders to apply to what files.
+
+###### `test`
+The [`test`] option is the [Condition](https://webpack.js.org/configuration/module/#condition) that Webpack will use to determine what happens to the given file.
+
+###### `exclude`
+The [`exclude`](https://webpack.js.org/configuration/module/#ruleexclude) option is the Condition that Webpack will use to remove files that otherwise match the test from the Results.
+
+###### `use`
+The [`use`](https://webpack.js.org/configuration/module/#ruleuse) array is the list of loaders to apply to the Results of the `test`. Each entry is called a [`UseEntry`](https://webpack.js.org/configuration/module/#useentry).
+
+```js
+module.exports = {
+  module: {
+    rules: [{
+      test: /\.(js|jsx)$/,
+      exclude: /node_modules/,
+      use: ['babel-loader', 'eslint-loader'],
+    }, {
+      test: /\.less$/,
+      use: [styleLoader, 'css-loader', 'less-loader'],
+    }, {
+      test: /\.(woff(2)?|ttf|eot|svg|png|jpg)(\?v=\d+\.\d+\.\d+)?$/,
+      use: [{
+        loader: 'file-loader',
+        options: {
+          name: '[name].[ext]',
+        },
+      }],
+    }],
+  },
+}
+```
+
+#### `resolve`
+The [`resolve`](https://webpack.js.org/configuration/resolve/) options change how Webpack's module resolver works. Basically this is engine that follows/finds/reports paths for Webpack.
+
+##### `extensions`
+The [`extensions`](https://webpack.js.org/configuration/resolve/#resolveextensions) array tells Webpack what file extensions to look for, and in what order. It is this mechanism that allows you leave off the extension when importing.
+
+```js
+module.exports = {
+  resolve: {
+    extensions: ['.js', '.jsx'],
+  },
+};
+
+// Elsewhere
+import aModule from '../path/to/file';
+```
+
+##### `alias`
+The [`alias`](https://webpack.js.org/configuration/resolve/#resolvealias) options is to `import` or `require` certain modules more easily.
+
+```js
+module.exports = {
+  resolve: {
+    alias: {
+      Utilities: path.resolve(__dirname, 'src/utilities/'),
+    },
+  },
+};
+
+// With that in place your import goes from:
+import Utility from '../../utilities/utility';
+
+// To:
+import Utility from 'Utilities/utility';
+```
+
+#### `optimization`
+##### `runtimeChunk`
+##### `splitChunks`
+###### `cacheGroups`
+##### `minimizer`
+
+#### `plugins`
+
+#### `devServer`
+##### `port`
+##### `historyApiFallback`
+##### `hot`
+##### `open`
+##### `overlay`
+
+#### `devtool`
+
+#### `externals`
  
 
 > **NOTE**: I used [Lodash.flow](https://lodash.com/docs/4.17.15#flow) so that I could build each section of the configuration seperatly form the others, giving me control in an organized and predictable way. It is not a requirement to use Webpack.
