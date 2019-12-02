@@ -151,6 +151,10 @@ import Utility from 'Utilities/utility';
 ```
 
 #### `optimization`
+To optimize your bundle means concatinate, minify, uglify, and compress it, as applicable. (Webpack will not uglify your image files, for example.) Since Webpack is coordinating the creation of the bundles that are your application, it can also optimize them; or coordinate the optimization of them.
+
+##### `minimize`
+This tells Webpack, to minimize the bundle, via the [Terser](#Terser-webpack-pligin) plugin.
 ##### `runtimeChunk`
 ##### `splitChunks`
 ###### `cacheGroups`
