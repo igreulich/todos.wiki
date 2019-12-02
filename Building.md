@@ -1,13 +1,13 @@
 # Building
 Most of the heavy lifting of our build process is handled by:
 
-- Webpack
-- Babel
+- [Webpack](#webpack)
+- [Babel](#babel)
 
 But we also use:
 
-- Eslint
-- Browserify
+- [Eslint](#eslint)
+- [Browserslist](#browserslist)
 
 This is in addition to the need to have [Node](https://nodejs.org/en/) and [Yarn](https://yarnpkg.com/lang/en/) (or [NPM](https://www.npmjs.com/get-npm)) installed. 
 
