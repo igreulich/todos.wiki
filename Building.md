@@ -19,6 +19,8 @@ Webpack knows how to do a lot on its own. It even has sane defaults! But it is a
 
 Here are the [options](https://webpack.js.org/configuration/) I set in the Todo App's [config](https://github.com/igreulich/todos/blob/master/webpack.config.js).
 
+> **NOTE**: I used [Lodash.flow](https://lodash.com/docs/4.17.15#flow) so that I could build each section of the configuration seperatly form the others, giving me control in an organized and predictable way. It is not a requirement to use Webpack.
+
 #### `entry`
 The [`entry`](https://webpack.js.org/configuration/entry-context/#entry) object contains options on where webpack is to start when making your bundle(s).
 
@@ -151,78 +153,172 @@ import Utility from 'Utilities/utility';
 ```
 
 #### `optimization`
-To optimize your bundle means concatinate, minify, uglify, and compress it, as applicable. (Webpack will not uglify your image files, for example.) Since Webpack is coordinating the creation of the bundles that are your application, it can also optimize them; or coordinate the optimization of them.
+To [optimize](https://webpack.js.org/configuration/optimization/) your bundle means concatinate, minify, uglify, and compress it, as applicable, and configured. (Webpack will not uglify your image files, for example. Nor will it uglify unless you tell it to.) Since Webpack is coordinating the creation of the bundles that are your application, it can also optimize them; or coordinate the optimization of them.
 
 ##### `minimize`
-This tells Webpack, to minimize the bundle, via the [Terser](#terser-webpack-plugin) plugin.
-##### `runtimeChunk`
-##### `splitChunks`
-###### `cacheGroups`
+The [`minimize`](https://webpack.js.org/configuration/optimization/#optimizationminimize) optimization option tells Webpack, to minimize the bundle, via the [Terser](#terser-webpack-plugin) plugin. This is `true` by default in production [mode](#mode).
+
 ##### `minimizer`
+The [`minimizer`](https://webpack.js.org/configuration/optimization/#optimizationminimizer) optimization option facilitates specifying, and passing configuration options to a minimizer. In this case, since we want source maps in productions, we need to configure [Terser](#terser-webpack-plugin) to appropriately.
+
+```js
+module.exports = {
+  optimization: {
+    minimizer: [
+      new TerserPlugin({
+        sourceMap: true,
+        parallel: true,
+      }),
+    ],
+  },
+};
+```
+
+##### `splitChunks`
+The [`splitChunks`](https://webpack.js.org/plugins/split-chunks-plugin/#optimizationsplitchunks) optimization option tells Webpack how you would like to split your code up. In many cases you probably want to split the vendor code from the app specific code, so that your users only have to download new app code if you release a new feature, as opposed to downloading that and all of the apps dependencies.
+
+###### `cacheGroups`
+[`cachesGroups`](https://webpack.js.org/plugins/split-chunks-plugin/#splitchunkscachegroups) is the optimization option that lets us define the rules for each output bundle. In this example we are puting  all of our app dependencies into a seperate bundle called `vendor`.
+
+```js
+module.exports = {
+  optimization: {
+    splitChunks: {
+      cacheGroups: {
+        vendor: {
+          test: /[\\/]node_modules[\\/]/,
+          chunks: 'initial',
+          enforce: true,
+        },
+      },
+    },
+  },
+};
+```
+
+##### `runtimeChunk`
+The [`runtimeChunk`](https://webpack.js.org/configuration/optimization/#optimizationruntimechunk) optimization option lets us split the code that Webpack needs to facilitate operation of our app, away from the app itself. This comes in handy for 2 reasons, if you are loading multiple bundles on one (HTML) page, and it lets the users cache that code like app dependency code.
+
+```js
+module.exports = {
+  optimization: {
+    runtimeChunk: 'single',
+  },
+};
+```
 
 #### `plugins`
+Through [plugins](https://webpack.js.org/configuration/plugins/) we can customize the Webpack build process.
+
+We make use of several to include images, include and process less, extract all the css out into a seperate file, and make the HTML file that Node uses to serve our app.
+
+Checkout out our [plugins](#plugins).
 
 #### `devServer`
-##### `port`
+The [`webpack-dev-server`](https://webpack.js.org/configuration/dev-server/) is a tool that helps you quickly build an application. We use it to automaticaly rebuild the JavaScript bundle(s) when there are changes to the source files, enable hot reloading for [HMR](#hot-module-replacement), even open a webpage when we start the dev-server. For more see Webpak's [development guide](https://webpack.js.org/guides/development/#using-webpack-dev-server).
+
 ##### `historyApiFallback`
+The [`historyApiFallback`](https://webpack.js.org/configuration/dev-server/#devserverhistoryapifallback) `devServer` option you are enabling the HTML5 History API. When using that API, the index.html page will be served in place of any 404 responses. We do this so that our JS routing ([React-router](https://github.com/igreulich/todos/wiki/Writing#react-router)) will work in development.
+
 ##### `hot`
+The [`hot`](https://webpack.js.org/configuration/dev-server/#devserverhot) `devServer` option enables hot reloading for [HMR](#hot-module-replacement).
+
 ##### `open`
+The [`open`](https://webpack.js.org/configuration/dev-server/#devserveropen) `devServer` option opens a web browser to the specified url, once the server is started.
+
 ##### `overlay`
+The [`overlay`](https://webpack.js.org/configuration/dev-server/#devserveroverlay) `devServer` option enables a full screen overlay in the browser when there are compiler errors or warnings.
+
+##### `port`
+The [`port`](https://webpack.js.org/configuration/dev-server/#devserverport) `devServer` option specifies what port `webpack-dev-server` should listen for requests on.
+
+```js
+module.exports = {
+  devServer: {
+    port: 3000,
+    historyApiFallback: true,
+    hot: true,
+    open: true,
+    overlay: true,
+  },
+};
+```
 
 #### `devtool`
+The [`devtool`](https://webpack.js.org/configuration/devtool/) option tells Webpack what type of source maps you would like. Essentially we are controlling the fidelity of the source-maps. i.e. Do they point to the original source code files, or the Webpack generated files?
+
+In our config, we use different source-maps in development that we do in production, so we can get the best option for each situation.
+
+```js
+module.exports = {
+  devtool: process.env.NODE_ENV === 'production' ? 'source-map' : 'cheap-eval-source-map',
+};
+```
 
 #### `externals`
- 
+The [`externals`](https://webpack.js.org/configuration/externals/) configuration option provides a way of excluding dependencies from the output bundles. This is most useful for library developers.
 
-> **NOTE**: I used [Lodash.flow](https://lodash.com/docs/4.17.15#flow) so that I could build each section of the configuration seperatly form the others, giving me control in an organized and predictable way. It is not a requirement to use Webpack.
+A React component library would use `externals` to keep React out of the final bundle. Since the consumer of the bundle would need to be using React already to use the library, the library will use the app's React. 
+
+```js
+module.exports = {
+  externals: [
+    'react',
+    'prop-types',
+  ],
+};
+```
 
 ### Loaders
-By default Webpack only knows how to load JavaScript files. If you want to transpile your code, or if you want to include non-JavaScript files you will need a [loader](https://webpack.js.org/loaders/) to tell Webpack how to handle those situations.
+By default Webpack only knows how to load JavaScript files. If you want to transpile your code before bundeling it, or if you want to include non-JavaScript files in your output you will need a [loader](https://webpack.js.org/loaders/) to tell Webpack how and what to do.
 
-The entire config is applied everytime a Webpack build is run, no matter if triggered manually from the cli, or automatically becasue you told Webpack to watch your files.
+Since the entire config is applied everytime a Webpack build is run, no matter if triggered manually from the cli, or automatically becasue you told Webpack to watch your files, Webpack is your build tool, and loaders are add-ons that let tool tool 'get smarter'.
 
-Put simply Webpack is your build tool, and loaders are add-ons that let' your tool 'get smarter'.
+[Todos](https://github.com/igreulich/todos/blob/pure-redux/webpack.config.js#L53) makes used of these loaders, but this is not an exhaustive list.
 
-#### [Babel-loader](https://github.com/babel/babel-loader)
-Handles the integration with Babel for transforming our JavaScript. More [here](#babel).
+#### Babel-loader
+[Babel-loader](https://github.com/babel/babel-loader) handles the integration with Babel for transforming our JavaScript. More [here](#babel).
 
-#### [Eslint-loader](https://github.com/webpack-contrib/eslint-loader)
-Handles the integration with Eslint to enable lint checks. More [here](#eslint).
+#### Eslint-loader
+[Eslint-loader](https://github.com/webpack-contrib/eslint-loader) handles the integration with Eslint to enable lint checks. More [here](#eslint).
 
-#### [Style-loader](https://github.com/webpack-contrib/style-loader)
-Enables the importing of Css into our React (JavaScript) source.
+#### Style-loader
+[Style-loader](https://github.com/webpack-contrib/style-loader) tells Webpack how to `import` Css into our JavaScript (React) source.
 
-#### [Css-loader](https://github.com/webpack-contrib/css-loader)
-Tells Webpack how to handle `@import` and `url()` statements in our Less/Css files like we do with `import` in our JavaScript files.
+#### Css-loader
+[Css-loader](https://github.com/webpack-contrib/css-loader) tells Webpack how to handle `@import` and `url()` statements in our Less/Css files like we do with `import` in our JavaScript files.
 
 In this [example](https://github.com/igreulich/todos/blob/master/src/styles/app.less) Webpack will resolve the `@import` statement using its own path resolver to find the file (it will look in `node_modules/`), rather than using relative paths (the Css default).
 
-#### [Less-loader](https://github.com/webpack-contrib/less-loader)
-Handles the intigration of Less for the compilation of Less files to Css.
+#### Less-loader
+[Less-loader](https://github.com/webpack-contrib/less-loader) handles the intigration of the Less compiler for the compilation of Less files to Css.
 
-#### [File-loader](https://github.com/webpack-contrib/file-loader)
-Allows for the including of fonts, images and many other file types.
+#### File-loader
+[File-loader](https://github.com/webpack-contrib/file-loader) tells Webpack how to `import` fonts, images and many other file types into your source code.
 
 ### Plugins
-Plugins give us the ability to extend Webpack's capabilities even further. THe basic difference, is that loaders are used during the creation of your bundle, and plugins are (typically) used after the budle is created, but before it wrtten to disk.
+Like Loaders, [plugins](https://webpack.js.org/configuration/plugins/) give us the ability to extend Webpack's capabilities even further. The difference between loaders and plugins, is loaders are used during the creation of your bundle, and plugins are (typically) used after the budle is created, but before it wrtten to disk.
 
-#### [Terser-webpack-plugin](https://webpack.js.org/plugins/terser-webpack-plugin/)
-Used for uglifying, and minifying the application.
+#### Terser-webpack-plugin
+[Terser-webpack-plugin](https://webpack.js.org/plugins/terser-webpack-plugin/) is used for uglifying, and minifying your bundle.
 
-#### [Html-webpack-plugin](https://webpack.js.org/plugins/html-webpack-plugin/)
-Makes the `index.html` file that is used to serve the application/bundles. In dev (on your local machines) the file is served from memory, in prod it is served from disk.
+#### Html-webpack-plugin
+[Html-webpack-plugin](https://webpack.js.org/plugins/html-webpack-plugin/) makes the `index.html` file that is used to serve your application/bundles. In dev (on your local machines) the file is served from memory, in prod it is served from disk.
 
-#### [Mini-css-extract-plugin](https://webpack.js.org/plugins/mini-css-extract-plugin/)
-Extracts any Css (Less) file that is imported into our JavaScript code to be pulled out into a seperate file. When combined with Html-webpack-plugin, all of the individual Css/Less files are concatenated into one.
+#### Mini-css-extract-plugin
+[Mini-css-extract-plugin](https://webpack.js.org/plugins/mini-css-extract-plugin/)
+extracts any Css (Less) file that you `import` into your JavaScript code into a seperate file. When combined with Html-webpack-plugin, all of the individual Css/Less files are concatenated into one.
 
-#### [Optimize-css-assets-webpack-plugin](https://github.com/NMFR/optimize-css-assets-webpack-plugin)
-Used for uglifying and minimizing our Css.
+#### Optimize-css-assets-webpack-plugin
+[Optimize-css-assets-webpack-plugin](https://github.com/NMFR/optimize-css-assets-webpack-plugin) isuUsed for uglifying and minimizing our Css.
 
-### [Webpack-dev-server](https://webpack.js.org/configuration/dev-server/)
-The tool that orchastrates Webpack to build and rebuild, our modules, and serves (and with Hot Module Reloading (HMR) enabled, reloads) them during development.
+### Webpack-dev-server
+[Webpack-dev-server](https://webpack.js.org/configuration/dev-server/) orchastrates and facilitates Webpack to build, and rebuild, our modules during the development phase. It also serves (and with Hot Module Reloading (HMR) enabled, reloads) our bundles.
 
-#### [Hot Module Replacement HMR](https://webpack.js.org/concepts/hot-module-replacement/)
-Exchanges, adds, or removes modules while an application is running.
+#### Hot Module Replacement (HMR)
+[Hot Module Replacement (HMR)](https://webpack.js.org/concepts/hot-module-replacement/) exchanges, adds, or removed modules from your application while it is running.
+
+Basically while `webpack-dev-server` is serving your application bundles, you have th epower to change the code in memory. After every rebuild of you bundles that Webpack runs, `Webpack-dev-server` will replace the parts of the app that changed.
 
 Because HMR is changing code in place (in memory), Webpack, Webpack-dev-server, Babel, and [React](https://github.com/gaearon/react-hot-loader) all need to be configured so that you can take full advantage.
 
@@ -233,8 +329,8 @@ Because HMR is changing code in place (in memory), Webpack, Webpack-dev-server, 
 - [React](https://github.com/igreulich/todos/blob/master/src/sections/App.jsx#L28)
 - [Redux](https://github.com/igreulich/todos/blob/master/src/store/index.js#L10)
 
-## [Babel](https://babeljs.io/)
-A JavaScript compiler. It lets us write cutting edge JavaScript to run on most modern browsers. It also pollyfills to our bundle to make sure older browsers can handle our EcmaScript 5 (ES5), and beyond (ES+).
+## Babel
+[Babel](https://babeljs.io/) is a JavaScript compiler. It transforms our cutting edge code into EcmaScript 5. It also pollyfills to our bundle to make sure older browsers can handle our ES5 and beyond (ES+).
 
 We will add some features that are all Stage 3 proposals. ([Stage 3](https://tc39.es/process-document/) prosals have been through review, and assumed to bea ready for final inclusion in the language.)
 
@@ -294,14 +390,14 @@ class MyComponent extends React.Component {
 ```
 For more on `nullish-coalescing` and `optional-chaining` see the specs and Babel-plugins above.
 
-## [Eslint](https://eslint.org/)
-The library we use to enforce code style standards.
+## Eslint
+[Eslint](https://eslint.org/) is the tool we use to enforce code style standards.
 
 I have set what I believe to be reasonable rules; based on [Airbnb's](https://github.com/airbnb/JavaScript) [linting](https://github.com/airbnb/JavaScript/tree/master/react) rules.
 
-[relevant config](https://github.com/igreulich/todos/blob/master/.eslintrc.json)
+Here is our [config](https://github.com/igreulich/todos/blob/master/.eslintrc.json).
 
-## [Browserslist](https://github.com/browserslist/browserslist)
-A library that enables other tools like Babel and Css-module pre-prossesors (i.e. Autoprefixer) to know what browser features to pollyfill.
+## Browserslist
+[Browserslist](https://github.com/browserslist/browserslist) is a tool that enables other tools like Babel and Css-module pre-prossesors (i.e. Autoprefixer) to know what browser features to pollyfill.
 
-[relevant config](https://github.com/igreulich/todos/blob/master/.browserslist)
+Here is our [config](https://github.com/igreulich/todos/blob/master/.browserslist).
